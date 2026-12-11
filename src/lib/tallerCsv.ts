@@ -31,7 +31,7 @@ export function recortarTaller(text: string, name: string): { text: string; name
   const aoa = XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
 
   // Si no es el reporte crudo (o ya viene procesado), se deja igual
-  const hi = aoa.slice(0, 40).findIndex(r => {
+  const hi = aoa.slice(0, 300).findIndex(r => {
     const n = r.map(norm);
     return n.includes('factura') && n.some(x => x.includes('fecha')) && !n.includes('condicion');
   });
